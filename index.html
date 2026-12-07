@@ -132,42 +132,53 @@
         </div>
     </section>
 
-    <!-- ABOUT / BENTO SECTION -->
+    <!-- ABOUT SECTION -->
     <section class="relative py-24 px-6 lg:px-12" id="about">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row items-end justify-between mb-12 gap-6">
+                <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-6 md:gap-10">
                 <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter" id="about-title">
                     About <span class="text-electric-blue">Me.</span>
                 </h2>
-                <p class="max-w-md text-muted-text text-sm leading-relaxed">
-                    Software Development Engineer 2 at Deciphex, building backend microservices and REST APIs for Patholytix. I hold an MSc in Computer Science from University College Dublin and previously built payment and booking systems at Bajaj Finserv.
+                    <p class="max-w-2xl text-base md:text-lg text-white/75 leading-relaxed">
+                        Software Development Engineer 2 at Deciphex, focused on scalable backend services. I completed my MSc in Computer Science at University College Dublin and previously built payment and booking systems at Bajaj Finserv.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[200px]">
-                <!-- Main Summary Card -->
-                <div class="md:col-span-2 md:row-span-2 glass p-8 rounded-3xl flex flex-col justify-end group hover:border-electric-blue/50 transition-colors duration-500 overflow-hidden relative">
-                    <div class="absolute top-0 right-0 p-6 text-electric-blue opacity-20 font-heading text-6xl font-bold">01</div>
-                    <p class="text-lg text-white leading-relaxed relative z-10">
-                        I build backend systems at Deciphex, where I design and ship microservices and REST APIs for Patholytix. Previously at Bajaj Finserv, I led 4 engineers on IRCTC Rail Ticket Booking, contributing to a <span class="text-electric-blue">40% API latency reduction</span> and 35% growth in adoption.
-                    </p>
-                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <article class="glass min-h-[280px] p-7 md:p-8 rounded-3xl flex flex-col hover:border-electric-blue/50 transition-colors duration-500">
+                        <p class="text-[10px] font-heading uppercase tracking-[0.18em] text-electric-blue mb-6">01 / What I do</p>
+                        <h3 class="text-2xl font-bold text-white mb-4">Backend engineering</h3>
+                        <p class="text-sm md:text-base text-white/75 leading-relaxed">
+                            At Deciphex, I build Java and Spring Boot microservices and REST APIs for Patholytix, owning features through production. Previously, I delivered payment and rail-booking systems at Bajaj Finserv.
+                        </p>
+                    </article>
 
-                <!-- Stat: Latency -->
-                <div class="md:col-span-2 glass p-8 rounded-3xl flex flex-col justify-center items-center group hover:border-impact-green/50 transition-colors duration-500">
-                    <span class="text-4xl font-heading font-bold text-impact-green" data-target="40" data-suffix="%">0</span>
-                    <span class="text-[10px] font-heading uppercase tracking-widest text-muted-text mt-2">Latency Reduction</span>
-                </div>
+                    <article class="glass min-h-[280px] p-7 md:p-8 rounded-3xl flex flex-col hover:border-impact-green/50 transition-colors duration-500">
+                        <p class="text-[10px] font-heading uppercase tracking-[0.18em] text-impact-green mb-6">02 / Measurable impact</p>
+                        <h3 class="text-2xl font-bold text-white mb-2">Product impact</h3>
+                        <div class="mt-3 mb-4">
+                            <p class="text-5xl font-heading font-bold text-impact-green">40%</p>
+                            <p class="text-xs font-heading uppercase tracking-widest text-white/70 mt-2">Reduction in API latency</p>
+                        </div>
+                        <p class="text-sm text-white/75 leading-relaxed">
+                            The IRCTC rail-booking feature also saw 35% higher adoption, 5% more repeat transactions, and 20% fewer support queries.
+                        </p>
+                    </article>
 
-                <!-- Academic Info -->
-                <div class="md:col-span-2 glass p-8 rounded-3xl flex items-center justify-between group hover:border-electric-blue/50 transition-colors duration-500">
-                    <div class="flex flex-col">
-                        <h4 class="text-white font-bold font-heading text-sm uppercase mb-1">Education</h4>
-                        <p class="text-muted-text text-xs">MSc Computer Science, UCD (2026)<br>B.CSE, VIT Chennai (2023)</p>
-                    </div>
-                    <div class="text-electric-blue">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 6 3 6 3s3 0 6-3v-5"/></svg>
-                    </div>
+                    <article class="glass min-h-[280px] p-7 md:p-8 rounded-3xl flex flex-col hover:border-electric-blue/50 transition-colors duration-500">
+                        <p class="text-[10px] font-heading uppercase tracking-[0.18em] text-electric-blue mb-6">03 / Education</p>
+                        <h3 class="text-2xl font-bold text-white mb-5">Education</h3>
+                        <div class="space-y-5">
+                            <div>
+                                <p class="text-base font-semibold text-white">MSc Computer Science</p>
+                                <p class="text-sm text-white/70 mt-1">University College Dublin <span class="text-electric-blue">/</span> 2025-2026</p>
+                            </div>
+                            <div>
+                                <p class="text-base font-semibold text-white">BSc Computer Science and Engineering</p>
+                                <p class="text-sm text-white/70 mt-1">VIT Chennai <span class="text-electric-blue">/</span> 2019-2023</p>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
