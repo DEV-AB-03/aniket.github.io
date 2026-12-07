@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
 
     initHeroAnimations();
-    initBentoAnimations();
+    initAboutAnimations();
     initAwardsAnimations();
     initTimelineAnimations();
     initSkillsAnimations();
@@ -56,7 +56,7 @@ function initHeroAnimations() {
         );
 }
 
-function initBentoAnimations() {
+function initAboutAnimations() {
     const cards = document.querySelectorAll('#about .glass');
     gsap.from(cards, {
         scrollTrigger: {
@@ -71,25 +71,6 @@ function initBentoAnimations() {
         ease: 'power3.out',
     });
 
-    const stats = document.querySelectorAll('[data-target]');
-    stats.forEach(stat => {
-        const target = parseFloat(stat.getAttribute('data-target'));
-        const suffix = stat.getAttribute('data-suffix') || '';
-
-        let obj = { val: 0 };
-        gsap.to(obj, {
-            val: target,
-            duration: 2,
-            scrollTrigger: {
-                trigger: stat,
-                start: 'top 95%',
-            },
-            onUpdate: () => {
-                const formatted = target % 1 === 0 ? Math.floor(obj.val) : obj.val.toFixed(1);
-                stat.innerText = formatted + suffix;
-            }
-        });
-    });
 }
 
 function initAwardsAnimations() {
@@ -139,12 +120,11 @@ function initTimelineAnimations() {
     });
 
     const expCards = document.querySelectorAll('#experience .glass');
-    expCards.forEach((card, i) => {
-        const isRight = i % 2 === 0;
+    expCards.forEach(card => {
         gsap.fromTo(card,
-            { x: isRight ? -50 : 50, opacity: 0 },
+            { y: 30, opacity: 0 },
             {
-                x: 0,
+                y: 0,
                 opacity: 1,
                 duration: 1,
                 ease: 'power3.out',
@@ -240,31 +220,6 @@ function initProjectAnimations() {
         }
     );
 
-    const projects = document.querySelectorAll('[data-project]');
-    projects.forEach(proj => {
-        proj.addEventListener('mousemove', (e) => {
-            const rect = proj.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const xPercent = (x / rect.width - 0.5) * 20;
-            const yPercent = (y / rect.height - 0.5) * -20;
-            gsap.to(proj, {
-                rotateX: -yPercent,
-                rotateY: xPercent,
-                duration: 0.5,
-                ease: 'power2.out',
-                transformPerspective: 1000
-            });
-        });
-        proj.addEventListener('mouseleave', () => {
-            gsap.to(proj, {
-                rotateX: 0,
-                rotateY: 0,
-                duration: 0.5,
-                ease: 'power2.out'
-            });
-        });
-    });
 }
 
 function initConnectAnimations() {

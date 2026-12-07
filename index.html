@@ -44,9 +44,9 @@
             overflow-x: hidden;
         }
         .glass {
-            background: rgba(17, 17, 17, 0.7);
+            background: rgba(17, 17, 17, 0.82);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
         .text-mask {
             clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
@@ -63,6 +63,10 @@
         .magnetic-btn {
             transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
         }
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #00E5FF;
+            outline-offset: 4px;
+        }
         #custom-cursor {
             position: fixed;
             width: 20px;
@@ -74,6 +78,11 @@
             transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
             transform: translate(-50%, -50%);
         }
+        @media (pointer: coarse) {
+            #custom-cursor {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -81,7 +90,7 @@
     <canvas id="hero-canvas"></canvas>
 
     <!-- NAVIGATION -->
-    <nav class="fixed top-0 w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12 flex justify-between items-center" id="main-nav">
+    <nav class="fixed top-0 w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12 flex justify-between items-center" id="main-nav" aria-label="Main navigation">
         <div class="font-heading font-bold text-xl tracking-tighter text-white">
             ANIKET<span class="text-electric-blue">.</span>
         </div>
@@ -90,15 +99,25 @@
             <a href="#awards" class="hover:text-electric-blue transition-colors cursor-pointer">Awards</a>
             <a href="#experience" class="hover:text-electric-blue transition-colors cursor-pointer">Experience</a>
             <a href="#skills" class="hover:text-electric-blue transition-colors cursor-pointer">Skills</a>
-            <a href="#certs" class="hover:text-electric-blue transition-colors cursor-pointer">Certs</a>
+            <a href="#certs" class="hover:text-electric-blue transition-colors cursor-pointer">Certifications</a>
             <a href="#projects" class="hover:text-electric-blue transition-colors cursor-pointer">Projects</a>
             <a href="#contact" class="hover:text-electric-blue transition-colors cursor-pointer">Connect</a>
         </div>
         <div class="md:hidden">
-            <!-- Mobile Menu Trigger -->
-            <button id="mobile-menu-btn" class="text-white p-2">
+            <button id="mobile-menu-btn" class="text-white p-2" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
+        </div>
+        <div id="mobile-menu" class="hidden absolute top-full inset-x-0 border-b border-white/10 bg-deep-black/95 backdrop-blur-md px-6 py-4 md:hidden">
+            <div class="flex flex-col gap-1 text-sm text-muted-text">
+                <a href="#about" class="rounded-lg px-3 py-2 hover:bg-white/5 hover:text-electric-blue">About</a>
+                <a href="#awards" class="rounded-lg px-3 py-2 hover:bg-white/5 hover:text-electric-blue">Awards</a>
+                <a href="#experience" class="rounded-lg px-3 py-2 hover:bg-white/5 hover:text-electric-blue">Experience</a>
+                <a href="#skills" class="rounded-lg px-3 py-2 hover:bg-white/5 hover:text-electric-blue">Skills</a>
+                <a href="#certs" class="rounded-lg px-3 py-2 hover:bg-white/5 hover:text-electric-blue">Certifications</a>
+                <a href="#projects" class="rounded-lg px-3 py-2 hover:bg-white/5 hover:text-electric-blue">Projects</a>
+                <a href="#contact" class="rounded-lg px-3 py-2 hover:bg-white/5 hover:text-electric-blue">Connect</a>
+            </div>
         </div>
     </nav>
 
@@ -115,6 +134,9 @@
                     Backend Engineer <span class="text-electric-blue">|</span> Microservices <span class="text-electric-blue">|</span> Distributed Systems
                 </p>
             </div>
+            <p class="max-w-2xl mx-auto text-sm md:text-base text-white/70 leading-relaxed mb-8">
+                I build dependable backend services at Deciphex, with experience delivering high-throughput payment and booking systems.
+            </p>
             <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
                 <a href="#experience" class="magnetic-btn px-8 py-4 bg-electric-blue text-deep-black font-heading text-xs font-bold uppercase tracking-widest rounded-full hover:shadow-[0_0_20px_rgba(0,229,255,0.6)] transition-all">
                     Explore Experience
@@ -135,51 +157,50 @@
     <!-- ABOUT SECTION -->
     <section class="relative py-24 px-6 lg:px-12" id="about">
         <div class="max-w-7xl mx-auto">
-                <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-6 md:gap-10">
+            <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-6 md:gap-10">
                 <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter" id="about-title">
                     About <span class="text-electric-blue">Me.</span>
                 </h2>
-                    <p class="max-w-2xl text-base md:text-lg text-white/75 leading-relaxed">
-                        Software Development Engineer 2 at Deciphex, focused on scalable backend services. I completed my MSc in Computer Science at University College Dublin and previously built payment and booking systems at Bajaj Finserv.
+                <p class="max-w-2xl text-base md:text-lg text-white/75 leading-relaxed">
+                    Software Development Engineer 2 at Deciphex, focused on scalable backend services. I completed my MSc in Computer Science at University College Dublin and previously built payment and booking systems at Bajaj Finserv.
                 </p>
             </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <article class="glass min-h-[280px] p-7 md:p-8 rounded-3xl flex flex-col hover:border-electric-blue/50 transition-colors duration-500">
-                        <p class="text-[10px] font-heading uppercase tracking-[0.18em] text-electric-blue mb-6">01 / What I do</p>
-                        <h3 class="text-2xl font-bold text-white mb-4">Backend engineering</h3>
-                        <p class="text-sm md:text-base text-white/75 leading-relaxed">
-                            At Deciphex, I build Java and Spring Boot microservices and REST APIs for Patholytix, owning features through production. Previously, I delivered payment and rail-booking systems at Bajaj Finserv.
-                        </p>
-                    </article>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <article class="glass min-h-[280px] p-7 md:p-8 rounded-3xl flex flex-col hover:border-electric-blue/50 transition-colors duration-500">
+                    <p class="text-[10px] font-heading uppercase tracking-[0.18em] text-electric-blue mb-6">01 / What I do</p>
+                    <h3 class="text-2xl font-bold text-white mb-4">Backend engineering</h3>
+                    <p class="text-sm md:text-base text-white/75 leading-relaxed">
+                        At Deciphex, I build Java and Spring Boot microservices and REST APIs for Patholytix, owning features through production. Previously, I delivered payment and rail-booking systems at Bajaj Finserv.
+                    </p>
+                </article>
 
-                    <article class="glass min-h-[280px] p-7 md:p-8 rounded-3xl flex flex-col hover:border-impact-green/50 transition-colors duration-500">
-                        <p class="text-[10px] font-heading uppercase tracking-[0.18em] text-impact-green mb-6">02 / Measurable impact</p>
-                        <h3 class="text-2xl font-bold text-white mb-2">Product impact</h3>
-                        <div class="mt-3 mb-4">
-                            <p class="text-5xl font-heading font-bold text-impact-green">40%</p>
-                            <p class="text-xs font-heading uppercase tracking-widest text-white/70 mt-2">Reduction in API latency</p>
-                        </div>
-                        <p class="text-sm text-white/75 leading-relaxed">
-                            The IRCTC rail-booking feature also saw 35% higher adoption, 5% more repeat transactions, and 20% fewer support queries.
-                        </p>
-                    </article>
+                <article class="glass min-h-[280px] p-7 md:p-8 rounded-3xl flex flex-col hover:border-impact-green/50 transition-colors duration-500">
+                    <p class="text-[10px] font-heading uppercase tracking-[0.18em] text-impact-green mb-6">02 / Measurable impact</p>
+                    <h3 class="text-2xl font-bold text-white mb-2">Product impact</h3>
+                    <div class="mt-3 mb-4">
+                        <p class="text-5xl font-heading font-bold text-impact-green">40%</p>
+                        <p class="text-xs font-heading uppercase tracking-widest text-white/70 mt-2">Reduction in API latency</p>
+                    </div>
+                    <p class="text-sm text-white/75 leading-relaxed">
+                        The IRCTC rail-booking feature also saw 35% higher adoption, 5% more repeat transactions, and 20% fewer support queries.
+                    </p>
+                </article>
 
-                    <article class="glass min-h-[280px] p-7 md:p-8 rounded-3xl flex flex-col hover:border-electric-blue/50 transition-colors duration-500">
-                        <p class="text-[10px] font-heading uppercase tracking-[0.18em] text-electric-blue mb-6">03 / Education</p>
-                        <h3 class="text-2xl font-bold text-white mb-5">Education</h3>
-                        <div class="space-y-5">
-                            <div>
-                                <p class="text-base font-semibold text-white">MSc Computer Science</p>
-                                <p class="text-sm text-white/70 mt-1">University College Dublin <span class="text-electric-blue">/</span> 2025-2026</p>
-                            </div>
-                            <div>
-                                <p class="text-base font-semibold text-white">BSc Computer Science and Engineering</p>
-                                <p class="text-sm text-white/70 mt-1">VIT Chennai <span class="text-electric-blue">/</span> 2019-2023</p>
-                            </div>
+                <article class="glass min-h-[280px] p-7 md:p-8 rounded-3xl flex flex-col hover:border-electric-blue/50 transition-colors duration-500">
+                    <p class="text-[10px] font-heading uppercase tracking-[0.18em] text-electric-blue mb-6">03 / Education</p>
+                    <h3 class="text-2xl font-bold text-white mb-5">Education</h3>
+                    <div class="space-y-5">
+                        <div>
+                            <p class="text-base font-semibold text-white">MSc Computer Science</p>
+                            <p class="text-sm text-white/70 mt-1">University College Dublin <span class="text-electric-blue">/</span> 2025-2026</p>
                         </div>
-                    </article>
-                </div>
+                        <div>
+                            <p class="text-base font-semibold text-white">BSc Computer Science and Engineering</p>
+                            <p class="text-sm text-white/70 mt-1">VIT Chennai <span class="text-electric-blue">/</span> 2019-2023</p>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -187,60 +208,43 @@
     <!-- AWARDS SECTION -->
     <section class="relative py-24 px-6 lg:px-12" id="awards">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row items-end justify-between mb-12 gap-6">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-10 gap-5">
                 <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter" id="awards-title">
-                    Accolades <span class="text-electric-blue">& Honors.</span>
+                    Recognition <span class="text-electric-blue">& Impact.</span>
                 </h2>
+                <p class="max-w-xl text-base text-white/70 leading-relaxed">
+                    Recognition for technical contributions, leadership, and professional growth.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Award 1 -->
-                <div class="glass p-8 rounded-3xl hover:border-electric-blue/50 transition-all duration-500 group relative overflow-hidden">
-                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-electric-blue/10 blur-2xl rounded-full group-hover:bg-electric-blue/20 transition-all"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl">
+                <article class="glass min-h-[260px] p-8 md:p-10 rounded-3xl hover:border-electric-blue/50 transition-all duration-500 group">
                     <div class="flex items-center gap-4 mb-6">
                         <div class="p-3 rounded-xl bg-electric-blue/10 text-electric-blue">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.5 15.5 12 12 15.5 15.5"></polyline><line x1="12" y1="18" x2="12" y2="22"></line></svg>
                         </div>
-                        <span class="text-[10px] font-heading uppercase tracking-widest text-muted-text">Apr 2026</span>
+                        <span class="text-xs font-heading uppercase tracking-widest text-white/70">Apr 2026</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-electric-blue transition-colors">UCD Advantage Award</h3>
-                    <p class="text-muted-text text-xs mb-4">University College Dublin</p>
-                    <p class="text-sm text-white/70 leading-relaxed">
-                        Awarded for exceptional extracurricular achievement, professional development, and leadership engagement.
+                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-electric-blue transition-colors">UCD Advantage Award</h3>
+                    <p class="text-sm text-electric-blue mb-4">University College Dublin</p>
+                    <p class="text-base text-white/75 leading-relaxed">
+                        Recognized for extracurricular achievement, professional development, and leadership.
                     </p>
-                </div>
+                </article>
 
-                <!-- Award 2 -->
-                <div class="glass p-8 rounded-3xl hover:border-impact-green/50 transition-all duration-500 group relative overflow-hidden">
-                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-impact-green/10 blur-2xl rounded-full group-hover:bg-impact-green/20 transition-all"></div>
+                <article class="glass min-h-[260px] p-8 md:p-10 rounded-3xl hover:border-impact-green/50 transition-all duration-500 group">
                     <div class="flex items-center gap-4 mb-6">
                         <div class="p-3 rounded-xl bg-impact-green/10 text-impact-green">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"></path><path d="M17 10l-2-2-2 2-2-2-2 2-2-2"></path></svg>
                         </div>
-                        <span class="text-[10px] font-heading uppercase tracking-widest text-muted-text">Jul 2025</span>
+                        <span class="text-xs font-heading uppercase tracking-widest text-white/70">Jul 2025</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-impact-green transition-colors">BFL Certified Prodigy</h3>
-                    <p class="text-muted-text text-xs mb-4">Bajaj Finserv Limited</p>
-                    <p class="text-sm text-white/70 leading-relaxed">
-                        Recognized for outstanding contributions and technical excellence in the IRCTC Rail Ticket Booking project.
+                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-impact-green transition-colors">BFL Certified Prodigy</h3>
+                    <p class="text-sm text-impact-green mb-4">Bajaj Finserv Limited</p>
+                    <p class="text-base text-white/75 leading-relaxed">
+                        Recognized for outstanding contributions to the IRCTC Rail Ticket Booking project; the youngest recipient on the team.
                     </p>
-                </div>
-
-                <!-- Award 3 -->
-                <div class="glass p-8 rounded-3xl hover:border-electric-blue/50 transition-all duration-500 group relative overflow-hidden">
-                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-electric-blue/10 blur-2xl rounded-full group-hover:bg-electric-blue/20 transition-all"></div>
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="p-3 rounded-xl bg-electric-blue/10 text-electric-blue">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M22 12h-2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
-                        </div>
-                        <span class="text-[10px] font-heading uppercase tracking-widest text-muted-text">Jan 2025</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-electric-blue transition-colors">BFL Problem Solver</h3>
-                    <p class="text-muted-text text-xs mb-4">Bajaj Finserv Limited</p>
-                    <p class="text-sm text-white/70 leading-relaxed">
-                        Awarded for high-impact contributions to Payment Services and horizontal middle layer services.
-                    </p>
-                </div>
+                </article>
             </div>
         </div>
     </section>
@@ -248,85 +252,73 @@
     <!-- EXPERIENCE SECTION -->
     <section class="relative py-24 px-6 lg:px-12 overflow-hidden" id="experience">
         <div class="max-w-7xl mx-auto">
-            <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter text-center mb-20" id="exp-title">
-                Professional <span class="text-electric-blue">Journey.</span>
-            </h2>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter" id="exp-title">
+                    Experience <span class="text-electric-blue">& Impact.</span>
+                </h2>
+                <p class="max-w-xl text-base text-white/70 leading-relaxed">
+                    From backend platforms at Bajaj Finserv to production microservices at Deciphex.
+                </p>
+            </div>
 
-            <div class="relative">
-                <!-- The Lit-up Line -->
-                <div class="absolute left-1/2 top-0 w-px h-full bg-white/10 -translate-x-1/2">
-                    <div id="timeline-progress" class="absolute top-0 left-0 w-full bg-electric-blue transition-all duration-100 h-0"></div>
+            <div class="relative max-w-5xl mx-auto">
+                <div class="absolute left-3 top-0 bottom-0 w-px bg-white/10" aria-hidden="true">
+                    <div id="timeline-progress" class="absolute top-0 left-0 w-full bg-electric-blue h-0"></div>
                 </div>
 
-                <div class="space-y-24">
-                    <!-- Role 1: Software Development Engineer 2 @ Deciphex -->
-                    <div class="relative flex items-center justify-between w-full group">
-                        <div class="w-1/2 pr-12 hidden md:block"></div>
-                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-deep-black border-2 border-electric-blue z-10 group-hover:scale-150 transition-transform"></div>
-                        <div class="w-full md:w-1/2 pl-12 md:pl-0">
-                            <div class="glass p-8 rounded-3xl hover:border-electric-blue/50 transition-all duration-500 transform translate-x-4 group-hover:translate-x-0">
-                                <span class="text-[10px] font-heading uppercase tracking-widest text-electric-blue mb-2 block">Nov 2026 - Present</span>
-                                <h3 class="text-xl font-bold text-white mb-2">Software Development Engineer 2</h3>
-                                <p class="text-muted-text text-sm mb-4">Deciphex, Ireland</p>
-                                <ul class="text-sm text-white/80 space-y-3">
-                                    <li>Design and ship scalable Java and Spring Boot microservices and REST APIs for <span class="text-white font-semibold">Patholytix</span>, owning features from design and testing through CI/CD, rollout, and production monitoring.</li>
-                                    <li>Use AI coding tools to increase development velocity, reviewing generated code for correctness, security, and maintainability.</li>
-                                </ul>
-                            </div>
+                <div class="space-y-5">
+                    <article class="relative pl-10">
+                        <span class="absolute left-0 top-8 h-6 w-6 rounded-full bg-deep-black border-2 border-electric-blue z-10" aria-hidden="true"></span>
+                        <div class="glass p-6 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                            <p class="text-xs font-heading uppercase tracking-widest text-electric-blue mb-3">Nov 2026 - Present</p>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Software Development Engineer 2</h3>
+                            <p class="text-sm text-white/60 mb-5">Deciphex <span class="text-electric-blue">&bull;</span> Ireland</p>
+                            <ul class="list-disc pl-5 marker:text-electric-blue space-y-2 text-sm md:text-base text-white/80 leading-relaxed">
+                                <li>Design and ship scalable Java and Spring Boot microservices and REST APIs for <span class="font-semibold text-white">Patholytix</span>, owning features from design and testing through CI/CD, rollout, and production monitoring.</li>
+                                <li>Use AI coding tools to increase development velocity, reviewing generated code for correctness, security, and maintainability.</li>
+                            </ul>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Role 2: Software Engineering Intern @ Deciphex -->
-                    <div class="relative flex items-center justify-between w-full group">
-                        <div class="w-full md:w-1/2 pr-12 text-right">
-                            <div class="glass p-8 rounded-3xl hover:border-electric-blue/50 transition-all duration-500 transform -translate-x-4 group-hover:translate-x-0">
-                                <span class="text-[10px] font-heading uppercase tracking-widest text-electric-blue mb-2 block">May 2026 - Oct 2026</span>
-                                <h3 class="text-xl font-bold text-white mb-2">Software Engineering Intern</h3>
-                                <p class="text-muted-text text-sm mb-4">Deciphex, Ireland</p>
-                                <ul class="text-sm text-white/80 space-y-3 text-right">
-                                    <li>Resolved a production OAuth2 token-staleness incident by tracing it to JWKS key rotation and stale sidecar caches, restoring authentication across microservices.</li>
-                                    <li>Delivered cross-study score migration and automated cleanup of inactive studies to improve storage utilization.</li>
-                                    <li>Built a Windows service for pathology slide and image uploads and conversion, and improved service logging and monitoring.</li>
-                                </ul>
-                            </div>
+                    <article class="relative pl-10">
+                        <span class="absolute left-0 top-8 h-6 w-6 rounded-full bg-deep-black border-2 border-electric-blue z-10" aria-hidden="true"></span>
+                        <div class="glass p-6 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                            <p class="text-xs font-heading uppercase tracking-widest text-electric-blue mb-3">May 2026 - Oct 2026</p>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Software Engineering Intern</h3>
+                            <p class="text-sm text-white/60 mb-5">Deciphex <span class="text-electric-blue">&bull;</span> Ireland</p>
+                            <ul class="list-disc pl-5 marker:text-electric-blue space-y-2 text-sm md:text-base text-white/80 leading-relaxed">
+                                <li>Resolved a production OAuth2 token-staleness incident by tracing it to JWKS key rotation and stale sidecar caches, restoring authentication across microservices.</li>
+                                <li>Delivered cross-study score migration and automated cleanup of inactive studies to improve storage utilization.</li>
+                                <li>Built a Windows service for pathology slide and image uploads and conversion, and improved service logging and monitoring.</li>
+                            </ul>
                         </div>
-                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-deep-black border-2 border-electric-blue z-10 group-hover:scale-150 transition-transform"></div>
-                        <div class="w-1/2 pl-12 hidden md:block"></div>
-                    </div>
+                    </article>
 
-                    <!-- Role 3: Senior Software Engineer @ Bajaj -->
-                    <div class="relative flex items-center justify-between w-full group">
-                        <div class="w-1/2 pr-12 hidden md:block"></div>
-                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-deep-black border-2 border-electric-blue z-10 group-hover:scale-150 transition-transform"></div>
-                        <div class="w-full md:w-1/2 pl-12 md:pl-0">
-                            <div class="glass p-8 rounded-3xl hover:border-electric-blue/50 transition-all duration-500 transform translate-x-4 group-hover:translate-x-0">
-                                <span class="text-[10px] font-heading uppercase tracking-widest text-electric-blue mb-2 block">Jan 2025 - Aug 2025</span>
-                                <h3 class="text-xl font-bold text-white mb-2">Senior Software Engineer</h3>
-                                <p class="text-muted-text text-sm mb-4">Bajaj Finserv Limited, India</p>
-                                <ul class="text-sm text-white/80 space-y-3">
-                                    <li>Led and mentored 4 engineers building backend microservices for the IRCTC Rail Ticket Booking feature and payment-driven booking flows.</li>
-                                    <li>Cut latency by <span class="text-impact-green font-bold">40%</span>, grew adoption by 35%, increased repeat transactions by 5%, and reduced support queries by 20%.</li>
-                                </ul>
-                            </div>
+                    <article class="relative pl-10">
+                        <span class="absolute left-0 top-8 h-6 w-6 rounded-full bg-deep-black border-2 border-electric-blue z-10" aria-hidden="true"></span>
+                        <div class="glass p-6 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                            <p class="text-xs font-heading uppercase tracking-widest text-electric-blue mb-3">Jan 2025 - Aug 2025</p>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Senior Software Engineer</h3>
+                            <p class="text-sm text-white/60 mb-5">Bajaj Finserv Limited <span class="text-electric-blue">&bull;</span> India</p>
+                            <ul class="list-disc pl-5 marker:text-electric-blue space-y-2 text-sm md:text-base text-white/80 leading-relaxed">
+                                <li>Led and mentored 4 engineers building backend microservices for the IRCTC Rail Ticket Booking feature and payment-driven booking flows.</li>
+                                <li>Cut latency by <span class="text-impact-green font-bold">40%</span>, grew adoption by 35%, increased repeat transactions by 5%, and reduced support queries by 20%.</li>
+                            </ul>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Role 4: Software Engineer @ Bajaj -->
-                    <div class="relative flex items-center justify-between w-full group">
-                        <div class="w-full md:w-1/2 pr-12 text-right">
-                            <div class="glass p-8 rounded-3xl hover:border-electric-blue/50 transition-all duration-500 transform -translate-x-4 group-hover:translate-x-0">
-                                <span class="text-[10px] font-heading uppercase tracking-widest text-electric-blue mb-2 block">Jul 2023 - Dec 2024</span>
-                                <h3 class="text-xl font-bold text-white mb-2">Software Engineer</h3>
-                                <p class="text-muted-text text-sm mb-4">Bajaj Finserv Limited, India</p>
-                                <ul class="text-sm text-white/80 space-y-3 text-right">
-                                    <li>Improved application security and maintainability, reducing vulnerabilities by <span class="text-impact-green font-bold">30%</span> and deployment time by 25%.</li>
-                                    <li>Built a Java and Spring Boot payments API averaging <span class="text-impact-green font-bold">5ms</span> latency at over 100 TPS.</li>
-                                </ul>
-                            </div>
+                    <article class="relative pl-10">
+                        <span class="absolute left-0 top-8 h-6 w-6 rounded-full bg-deep-black border-2 border-electric-blue z-10" aria-hidden="true"></span>
+                        <div class="glass p-6 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                            <p class="text-xs font-heading uppercase tracking-widest text-electric-blue mb-3">Jul 2023 - Dec 2024</p>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Software Engineer</h3>
+                            <p class="text-sm text-white/60 mb-5">Bajaj Finserv Limited <span class="text-electric-blue">&bull;</span> India</p>
+                            <ul class="list-disc pl-5 marker:text-electric-blue space-y-2 text-sm md:text-base text-white/80 leading-relaxed">
+                                <li>Improved application security and maintainability, reducing vulnerabilities by <span class="text-impact-green font-bold">30%</span> and deployment time by 25%.</li>
+                                <li>Built a Java and Spring Boot payments API averaging <span class="text-impact-green font-bold">5ms</span> latency at over 100 TPS.</li>
+                            </ul>
                         </div>
-                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-deep-black border-2 border-electric-blue z-10 group-hover:scale-150 transition-transform"></div>
-                        <div class="w-1/2 pl-12 hidden md:block"></div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </div>
@@ -335,75 +327,103 @@
     <!-- SKILLS SECTION -->
     <section class="relative py-24 px-6 lg:px-12 bg-surface/50" id="skills">
         <div class="max-w-7xl mx-auto">
-            <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter text-center mb-20" id="skills-title">
-                Technical <span class="text-electric-blue">Arsenal.</span>
-            </h2>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter" id="skills-title">
+                    Technical <span class="text-electric-blue">Toolkit.</span>
+                </h2>
+                <p class="max-w-xl text-base text-white/70 leading-relaxed">
+                    The languages, platforms, and practices I use to build and operate backend systems.
+                </p>
+            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Languages -->
-                <div class="group p-8 glass rounded-3xl hover:border-electric-blue/50 transition-all duration-500">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="p-3 rounded-xl bg-electric-blue/10 text-electric-blue">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                        </div>
-                        <h3 class="font-heading text-sm font-bold text-white uppercase tracking-widest">Languages</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <article class="glass h-full p-7 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                    <h3 class="text-lg font-bold text-white mb-2">Languages</h3>
+                    <p class="text-sm text-white/60 mb-5">Programming and query languages</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Java</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Kotlin</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Python</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Go</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">C++</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">SQL</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Bash</span>
                     </div>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-electric-blue/50 group-hover:text-electric-blue transition-all">Java</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-electric-blue/50 group-hover:text-electric-blue transition-all">C++</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-electric-blue/50 group-hover:text-electric-blue transition-all">Python</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-electric-blue/50 group-hover:text-electric-blue transition-all">MySQL</span>
-                    </div>
-                </div>
+                </article>
 
-                <!-- Frameworks -->
-                <div class="group p-8 glass rounded-3xl hover:border-impact-green/50 transition-all duration-500">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="p-3 rounded-xl bg-impact-green/10 text-impact-green">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                        </div>
-                        <h3 class="font-heading text-sm font-bold text-white uppercase tracking-widest">Frameworks</h3>
+                <article class="glass h-full p-7 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                    <h3 class="text-lg font-bold text-white mb-2">Backend Engineering</h3>
+                    <p class="text-sm text-white/60 mb-5">Services, APIs, and system design</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Spring Boot</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Spring Security</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Microservices</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">REST APIs</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">gRPC</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Distributed Systems</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Event-Driven Architecture</span>
                     </div>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-impact-green/50 group-hover:text-impact-green transition-all">Spring Boot</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-impact-green/50 group-hover:text-impact-green transition-all">Microservices</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-impact-green/50 group-hover:text-impact-green transition-all">Apache Kafka</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-impact-green/50 group-hover:text-impact-green transition-all">REST APIs</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-impact-green/50 group-hover:text-impact-green transition-all">gRPC</span>
-                    </div>
-                </div>
+                </article>
 
-                <!-- Cloud -->
-                <div class="group p-8 glass rounded-3xl hover:border-electric-blue/50 transition-all duration-500">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="p-3 rounded-xl bg-electric-blue/10 text-electric-blue">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a3.5 3.5 0 0 0 3.5-3.5H21"></path><path d="M3 12a12 12 0 0 1 18 0 12 12 0 0 1-18 0Z"></path><path d="M12 7v10"></path><path d="M7 12h10"></path></svg>
-                        </div>
-                        <h3 class="font-heading text-sm font-bold text-white uppercase tracking-widest">Infrastructure</h3>
+                <article class="glass h-full p-7 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                    <h3 class="text-lg font-bold text-white mb-2">Data & Messaging</h3>
+                    <p class="text-sm text-white/60 mb-5">Persistence, streaming, and ingestion</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">MongoDB</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Relational Databases</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Azure Cosmos DB</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Apache Kafka</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Hazelcast</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Data Ingestion</span>
                     </div>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-electric-blue/50 group-hover:text-electric-blue transition-all">AWS</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-electric-blue/50 group-hover:text-electric-blue transition-all">Azure</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-electric-blue/50 group-hover:text-electric-blue transition-all">Kubernetes</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-electric-blue/50 group-hover:text-electric-blue transition-all">Docker</span>
-                    </div>
-                </div>
+                </article>
 
-                <!-- Tools -->
-                <div class="group p-8 glass rounded-3xl hover:border-white/50 transition-all duration-500">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="p-3 rounded-xl bg-white/10 text-white">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.77 7.77l-6.29 6.29a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1 7.77-7.77z"></path></svg>
-                        </div>
-                        <h3 class="font-heading text-sm font-bold text-white uppercase tracking-widest">Tools</h3>
+                <article class="glass h-full p-7 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                    <h3 class="text-lg font-bold text-white mb-2">Cloud & Delivery</h3>
+                    <p class="text-sm text-white/60 mb-5">Infrastructure and release workflows</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">AWS</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Azure</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">GCP</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Docker</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Kubernetes</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">ArgoCD</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Helm</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">GitOps / CI/CD</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Jenkins</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Azure DevOps</span>
                     </div>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-white/50 group-hover:text-white transition-all">Git / Jira</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-white/50 group-hover:text-white transition-all">IntelliJ</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-white/50 group-hover:text-white transition-all">VS Code</span>
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-white text-xs border border-white/10 group-hover:border-white/50 group-hover:text-white transition-all">DSA / OOPS</span>
+                </article>
+
+                <article class="glass h-full p-7 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                    <h3 class="text-lg font-bold text-white mb-2">Quality & Operations</h3>
+                    <p class="text-sm text-white/60 mb-5">Reliable software and production support</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Unit & Automated Testing</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">JUnit / TDD</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Clean Code</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Code Reviews</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Observability</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Monitoring</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Root-Cause Analysis</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Production Support</span>
                     </div>
-                </div>
+                </article>
+
+                <article class="glass h-full p-7 md:p-8 rounded-3xl hover:border-electric-blue/50 transition-colors duration-300">
+                    <h3 class="text-lg font-bold text-white mb-2">AI-Assisted Development</h3>
+                    <p class="text-sm text-white/60 mb-5">Tools and techniques I use thoughtfully</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Claude</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Cursor</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">GitHub Copilot</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Codex</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Ollama</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">LLM / Model APIs</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">RAG</span>
+                        <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white/85">Agentic Workflows</span>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -411,103 +431,110 @@
     <!-- CERTIFICATIONS SECTION -->
     <section class="relative py-24 px-6 lg:px-12" id="certs">
         <div class="max-w-7xl mx-auto">
-            <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter text-center mb-20" id="certs-title">
-                Verified <span class="text-electric-blue">Expertise.</span>
-            </h2>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter" id="certs-title">
+                    Certifications<span class="text-electric-blue">.</span>
+                </h2>
+                <p class="max-w-xl text-base text-white/70 leading-relaxed">
+                    Professional learning in cloud fundamentals.
+                </p>
+            </div>
 
-            <div class="flex justify-center">
-                <div class="group glass p-8 rounded-3xl hover:border-electric-blue/50 transition-all duration-500 flex items-center gap-8 max-w-2xl">
-                    <div class="p-4 rounded-2xl bg-white/5 group-hover:bg-electric-blue/10 transition-all">
-                        <!-- AWS Logo Placeholder / Simplified SVG -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path><path d="M12 12L2 12"></path><path d="M12 12l10 0"></path><path d="M12 12v10"></path><path d="M12 12V2"></path></svg>
+            <div class="max-w-3xl">
+                <article class="glass p-6 md:p-8 rounded-3xl flex flex-col sm:flex-row sm:items-center gap-6 hover:border-electric-blue/50 transition-colors duration-300">
+                    <div class="shrink-0 h-14 w-14 rounded-2xl bg-white/5 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path><path d="M12 12L2 12"></path><path d="M12 12l10 0"></path><path d="M12 12v10"></path><path d="M12 12V2"></path></svg>
                     </div>
-                    <div class="flex flex-col">
-                        <h3 class="text-xl font-bold text-white group-hover:text-electric-blue transition-colors">AWS Certified Cloud Practitioner</h3>
-                        <p class="text-muted-text text-sm">Amazon Web Services (AWS) &bull; Jun 2022</p>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-bold text-white">AWS Certified Cloud Practitioner</h3>
+                        <p class="text-sm text-white/70 mt-2">Amazon Web Services <span class="text-electric-blue">&bull;</span> Earned June 2022</p>
                     </div>
-                    <div class="ml-auto">
-                        <a href="#" class="text-electric-blue hover:underline text-xs font-heading uppercase tracking-widest">Verify &rarr;</a>
-                    </div>
+                </article>
                 </div>
             </div>
-        </div>
     </section>
 
     <!-- PROJECTS SECTION -->
     <section class="relative py-24 px-6 lg:px-12" id="projects">
         <div class="max-w-7xl mx-auto">
-            <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter text-center mb-20" id="projects-title">
-                Selected <span class="text-electric-blue">Works.</span>
-            </h2>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter" id="projects-title">
+                    Selected <span class="text-electric-blue">Projects.</span>
+                </h2>
+                <p class="max-w-xl text-base text-white/70 leading-relaxed">
+                    A selection of backend-focused work, with the details and technologies visible at a glance.
+                </p>
+            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <!-- Project 1: StaySafe -->
-                <div class="group relative overflow-hidden rounded-3xl glass aspect-video cursor-pointer" data-project="StaySafe">
-                    <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/40 to-transparent z-10 opacity-80 group-hover:opacity-40 transition-opacity duration-500"></div>
-                    <img src="p1.jpg" alt="StaySafe" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    <div class="absolute bottom-0 left-0 p-8 z-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <h3 class="font-heading text-2xl font-bold text-white mb-2">StaySafe</h3>
-                        <p class="text-muted-text text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                            Crowdsourced, real-time safety mapping for international students. Built with Spring Boot and Google Maps.
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <article class="group glass rounded-3xl overflow-hidden hover:border-electric-blue/50 transition-colors duration-300">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="p1.jpg" alt="StaySafe project preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                            <h3 class="text-2xl font-bold text-white">StaySafe</h3>
+                            <a href="https://github.com/DEV-AB-03/StaySafe" target="_blank" rel="noopener noreferrer" aria-label="View StaySafe on GitHub" class="text-sm font-semibold text-electric-blue hover:text-white transition-colors">View on GitHub &rarr;</a>
+                        </div>
+                        <p class="text-sm md:text-base text-white/75 leading-relaxed mb-5">
+                            A crowdsourced, real-time safety map for international students, built with Spring Boot and Google Maps.
                         </p>
-                        <div class="flex gap-3">
-                            <span class="px-2 py-1 rounded-md bg-electric-blue/20 text-electric-blue text-[10px] font-bold uppercase tracking-wider border border-electric-blue/30">Spring Boot</span>
-                            <span class="px-2 py-1 rounded-md bg-electric-blue/20 text-electric-blue text-[10px] font-bold uppercase tracking-wider border border-electric-blue/30">NOSQL</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="rounded-full bg-electric-blue/10 border border-electric-blue/25 px-3 py-1.5 text-xs text-electric-blue">Spring Boot</span>
+                            <span class="rounded-full bg-electric-blue/10 border border-electric-blue/25 px-3 py-1.5 text-xs text-electric-blue">Google Maps</span>
+                            <span class="rounded-full bg-electric-blue/10 border border-electric-blue/25 px-3 py-1.5 text-xs text-electric-blue">NoSQL</span>
                         </div>
                     </div>
-                    <a href="https://github.com/DEV-AB-03/StaySafe" target="_blank" class="absolute top-6 right-6 z-20 p-3 rounded-full glass text-white hover:text-electric-blue transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 0-5-4.844-5-6a4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4z"></path><path d="M9 19c-5.5 0-5.5-4.844-5-10a4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4z"></path><path d="M15 19c-5.5 0-5.5-4.844-5-10a4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4z"></path><path d="M15 19c5 0 5-4.844 5-6a4 4 0 0 0-4-4 4 4 0 0 0-4 4 4 4 0 0 0 4 4z"></path></svg>
-                    </a>
-                </div>
+                </article>
 
-                <!-- Project 2: SavorSafe -->
-                <div class="group relative overflow-hidden rounded-3xl glass aspect-video cursor-pointer" data-project="SavorSafe">
-                    <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/40 to-transparent z-10 opacity-80 group-hover:opacity-40 transition-opacity duration-500"></div>
-                    <img src="p2.png" alt="SavorSafe" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    <div class="absolute bottom-0 left-0 p-8 z-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <h3 class="font-heading text-2xl font-bold text-white mb-2">SavorSafe</h3>
-                        <p class="text-muted-text text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                            Microservices-based food safety management with real-time inventory tracking and OAuth.
+                <article class="group glass rounded-3xl overflow-hidden hover:border-electric-blue/50 transition-colors duration-300">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="p2.png" alt="SavorSafe project preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                            <h3 class="text-2xl font-bold text-white">SavorSafe</h3>
+                            <a href="https://github.com/DEV-AB-03/SavorSafe" target="_blank" rel="noopener noreferrer" aria-label="View SavorSafe on GitHub" class="text-sm font-semibold text-electric-blue hover:text-white transition-colors">View on GitHub &rarr;</a>
+                        </div>
+                        <p class="text-sm md:text-base text-white/75 leading-relaxed mb-5">
+                            A smart restaurant inventory system with real-time item updates and alerts. Built with Google OAuth 2.0, a Zero Trust architecture, and an API Gateway; deployed to GCP Kubernetes with Docker, ArgoCD, and Helm.
                         </p>
-                        <div class="flex gap-3">
-                            <span class="px-2 py-1 rounded-md bg-impact-green/20 text-impact-green text-[10px] font-bold uppercase tracking-wider border border-impact-green/30">K8s</span>
-                            <span class="px-2 py-1 rounded-md bg-impact-green/20 text-impact-green text-[10px] font-bold uppercase tracking-wider border border-impact-green/30">Docker</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="rounded-full bg-electric-blue/10 border border-electric-blue/25 px-3 py-1.5 text-xs text-electric-blue">Spring Boot</span>
+                            <span class="rounded-full bg-electric-blue/10 border border-electric-blue/25 px-3 py-1.5 text-xs text-electric-blue">OAuth 2.0</span>
+                            <span class="rounded-full bg-electric-blue/10 border border-electric-blue/25 px-3 py-1.5 text-xs text-electric-blue">Kubernetes</span>
+                            <span class="rounded-full bg-electric-blue/10 border border-electric-blue/25 px-3 py-1.5 text-xs text-electric-blue">GCP</span>
                         </div>
                     </div>
-                    <a href="https://github.com/DEV-AB-03/SavorSafe" target="_blank" class="absolute top-6 right-6 z-20 p-3 rounded-full glass text-white hover:text-electric-blue transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 0-5-4.844-5-6a4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4z"></path><path d="M9 19c-5.5 0-5.5-4.844-5-10a4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4z"></path><path d="M15 19c-5.5 0-5.5-4.844-5-10a4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4z"></path><path d="M15 19c5 0 5-4.844 5-6a4 4 0 0 0-4-4 4 4 0 0 0-4 4 4 4 0 0 0 4 4z"></path></svg>
-                    </a>
-                </div>
+                </article>
             </div>
         </div>
     </section>
     <!-- CONTACT SECTION -->
-    <section class="relative py-32 px-6 lg:px-12 text-center overflow-hidden" id="contact">
+    <section class="relative py-24 md:py-32 px-6 lg:px-12 text-center overflow-hidden" id="contact">
         <div class="max-w-4xl mx-auto">
-            <h2 class="font-heading text-5xl md:text-8xl font-bold text-white tracking-tighter mb-12" id="contact-title">
+            <h2 class="font-heading text-5xl md:text-7xl font-bold text-white tracking-tighter mb-8" id="contact-title">
                 Let's <span class="text-electric-blue">Connect.</span>
             </h2>
-            <p class="text-muted-text text-lg mb-16 max-w-2xl mx-auto">
-                Currently based in Dublin, Ireland while pursuing my Master's at UCD. I'm always open to discussing high-impact roles and architectural challenges.
+            <p class="text-white/75 text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+                Based in Dublin, Ireland, I build backend services at Deciphex. Get in touch to talk about microservices, distributed systems, or a project we could build together.
             </p>
 
-            <div class="flex flex-wrap justify-center gap-8 mb-20">
-                <a href="mailto:aniketbaidya03@gmail.com" class="magnetic-btn px-8 py-4 glass rounded-full text-white font-heading text-xs uppercase tracking-widest hover:text-electric-blue transition-colors">
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-20">
+                <a href="mailto:aniketbaidya03@gmail.com" class="magnetic-btn px-7 py-4 bg-electric-blue rounded-full text-deep-black font-heading text-xs font-bold uppercase tracking-widest hover:shadow-[0_0_20px_rgba(0,229,255,0.35)] transition-all">
                     Email Me
                 </a>
-                <a href="https://linkedin.com/in/aniketbaidya03" target="_blank" class="magnetic-btn px-8 py-4 glass rounded-full text-white font-heading text-xs uppercase tracking-widest hover:text-electric-blue transition-colors">
+                <a href="https://linkedin.com/in/aniketbaidya03" target="_blank" rel="noopener noreferrer" class="magnetic-btn px-7 py-4 glass rounded-full text-white font-heading text-xs uppercase tracking-widest hover:border-electric-blue/50 hover:text-electric-blue transition-colors">
                     LinkedIn
                 </a>
-                <a href="https://github.com/DEV-AB-03" target="_blank" class="magnetic-btn px-8 py-4 glass rounded-full text-white font-heading text-xs uppercase tracking-widest hover:text-electric-blue transition-colors">
+                <a href="https://github.com/DEV-AB-03" target="_blank" rel="noopener noreferrer" class="magnetic-btn px-7 py-4 glass rounded-full text-white font-heading text-xs uppercase tracking-widest hover:border-electric-blue/50 hover:text-electric-blue transition-colors">
                     GitHub
                 </a>
             </div>
 
-            <!-- Massive Footer Text -->
-            <div class="absolute bottom-0 left-0 w-full text-center pointer-events-none opacity-10 whitespace-nowrap overflow-hidden">
-                <span class="font-heading text-[15vw] font-bold text-white uppercase tracking-tighter">
-                    BACKEND ARCHITECT
-                </span>
+            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/50">
+                <span>Aniket Baidya</span>
+                <span>Dublin, Ireland</span>
             </div>
         </div>
     </section>

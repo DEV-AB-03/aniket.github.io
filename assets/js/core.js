@@ -91,7 +91,22 @@ function initNavigation() {
 
     // Mobile menu trigger
     const menuBtn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const setMenuOpen = (isOpen) => {
+        menu.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    };
+
     menuBtn.addEventListener('click', () => {
-        alert('Mobile menu coming soon in refined version!');
+        setMenuOpen(menu.classList.contains('hidden'));
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenuOpen(false);
     });
 }
