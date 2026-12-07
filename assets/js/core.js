@@ -93,13 +93,15 @@ function initNavigation() {
     const menuBtn = document.getElementById('mobile-menu-btn');
     const menu = document.getElementById('mobile-menu');
     const setMenuOpen = (isOpen) => {
-        menu.classList.toggle('hidden', !isOpen);
+        menu.classList.toggle('is-open', isOpen);
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        menu.inert = !isOpen;
         menuBtn.setAttribute('aria-expanded', String(isOpen));
         menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     };
 
     menuBtn.addEventListener('click', () => {
-        setMenuOpen(menu.classList.contains('hidden'));
+        setMenuOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
     });
 
     menu.querySelectorAll('a').forEach(link => {
