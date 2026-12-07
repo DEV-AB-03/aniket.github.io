@@ -4,9 +4,9 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initNavigation();
     initLenis();
     initCustomCursor();
-    initNavigation();
 });
 
 function initLenis() {
